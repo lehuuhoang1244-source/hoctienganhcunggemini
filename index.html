@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeleLex — Từ Điển &amp; Dịch Thuật Tiếng Anh Điện Tử - Viễn Thông</title>
+  <meta name="description" content="Ứng dụng tra cứu và dịch thuật toàn bộ thuật ngữ tiếng Anh chuyên ngành Điện tử - Viễn thông kèm sơ đồ minh họa trực quan, mô tả hình ảnh và giải thích ngắn gọn tiết kiệm token." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- THANH ĐIỀU HƯỚNG TRÊN CÙNG -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">⚡</div>
+        <div>
+          <div class="brand-title">
+            TeleLex ĐTVT
+            <span class="brand-badge" id="totalTermsBadge">525+ thuật ngữ</span>
+          </div>
+          <div class="brand-sub">Từ điển hình ảnh &amp; Dịch thuật Tiếng Anh Điện tử - Viễn thông</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Chế độ sử dụng">
+        <button type="button" class="nav-tab active" data-view="dict" id="tabBtnDict">
+          📚 Từ điển trực quan
+        </button>
+        <button type="button" class="nav-tab" data-view="trans" id="tabBtnTrans">
+          🌐 Dịch thuật &amp; Quét câu
+        </button>
+        <button type="button" class="nav-tab" data-view="study" id="tabBtnStudy">
+          🧠 Flashcard &amp; Quiz
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="token-pill" id="tokenStatsPill" title="Tra cứu 525+ từ có sẵn hoàn toàn miễn phí 0 token!">
+          ⚡ Đã tiết kiệm: <span id="savedTokenCount">0</span> token
+        </div>
+        <button type="button" class="icon-btn" id="openAiSettingsBtn" title="Cấu hình Gemini API Key (Tuỳ chọn)">
+          ✨ Gemini AI
+        </button>
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="Đổi giao diện Sáng / Tối">
+          ☀️ Sáng
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="container">
+    <!-- ==================== TAB 1: TỪ ĐIỂN TRỰC QUAN ==================== -->
+    <section class="view-section active" id="view-dict">
+      <div class="control-panel">
+        <div class="search-row">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Tìm tiếng Anh, viết tắt (FPGA, OFDM, MOSFET, GPON...) hoặc tiếng Việt (cáp quang, khuếch đại...)"
+              autocomplete="off"
+            />
+            <button type="button" class="search-clear" id="clearSearchBtn" hidden>Xóa ✕</button>
+          </div>
+          <button type="button" class="btn-secondary" id="randomTermBtn" title="Chọn ngẫu nhiên 1 thuật ngữ để học">
+            🎲 Chọn ngẫu nhiên
+          </button>
+          <button type="button" class="btn-primary" id="aiQuickLookupBtn" title="Giải thích từ bất kỳ ngoài từ điển bằng Gemini AI siêu tiết kiệm token">
+            ✨ Tra từ mới với AI
+          </button>
+        </div>
+
+        <!-- 10 Chuyên ngành ĐTVT -->
+        <div class="cat-strip" id="catStrip" role="tablist" aria-label="Chuyên ngành Điện tử Viễn thông"></div>
+
+        <!-- Bộ lọc phụ & Chữ cái A-Z -->
+        <div class="subfilter-row">
+          <div class="mode-pills" id="modePills">
+            <button type="button" class="mode-pill active" data-mode="all">Tất cả</button>
+            <button type="button" class="mode-pill" data-mode="saved" id="savedModeBtn">⭐ Đã lưu (0)</button>
+            <button type="button" class="mode-pill" data-mode="mastered" id="masteredModeBtn">✅ Đã thuộc (0)</button>
+          </div>
+          <div class="alpha-bar" id="alphaBar" aria-label="Lọc theo chữ cái đầu"></div>
+        </div>
+      </div>
+
+      <!-- Bố cục đôi: Danh sách thuật ngữ (Trái) + Khung Mô tả hình ảnh & Giải thích (Phải) -->
+      <div class="dict-workspace">
+        <div>
+          <div class="results-header">
+            <span id="resultsCountText">Đang tải kho từ vựng...</span>
+            <span>💡 <strong>Click chọn 1 từ bất kỳ</strong> để xem hình ảnh &amp; giải thích ngắn gọn</span>
+          </div>
+          <div class="term-grid" id="termGrid"></div>
+          <div class="load-more-wrap" id="loadMoreWrap" hidden>
+            <button type="button" class="btn-secondary" id="loadMoreBtn">Xem thêm thuật ngữ ↓</button>
+          </div>
+        </div>
+
+        <aside class="inspector-panel" id="dictInspector" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DỊCH THUẬT & QUÉT TÀI LIỆU ĐTVT ==================== -->
+    <section class="view-section" id="view-trans">
+      <div class="translator-grid">
+        <div class="trans-card">
+          <h2 style="font-size: 1.15rem; margin-bottom: 4px;">🌐 Dịch Thuật Từ Ngữ &amp; Quét Đoạn Văn Kỹ Thuật ĐTVT</h2>
+          <p style="font-size: 0.84rem; color: var(--text-secondary);">
+            Nhập từ đơn, cụm thuật ngữ hoặc dán đoạn tiếng Anh chuyên ngành (Datasheet, bài báo IEEE, tài liệu MATLAB/FPGA/5G). Ứng dụng tự động nhận diện mọi thuật ngữ <strong>0 tốn token</strong> — bấm vào bất kỳ từ được tô sáng nào để xem <strong>hình ảnh &amp; giải thích ngắn gọn</strong> bên phải!
+          </p>
+
+          <div class="sample-bar">
+            <span style="font-size: 0.76rem; color: var(--text-muted); align-self: center;">Mẫu thử nhanh:</span>
+            <button type="button" class="sample-chip" data-sample="5g">📡 Trạm 5G MIMO &amp; OFDM</button>
+            <button type="button" class="sample-chip" data-sample="fpga">🔲 Vi mạch FPGA &amp; MCU</button>
+            <button type="button" class="sample-chip" data-sample="fiber">💡 Cáp quang DWDM &amp; GPON</button>
+            <button type="button" class="sample-chip" data-sample="pcb">🛠️ Nguồn xung &amp; Mạch in PCB</button>
+            <button type="button" class="sample-chip" data-sample="vi2en">🇻🇳 Câu Tiếng Việt → Tiếng Anh</button>
+          </div>
+
+          <textarea
+            id="transInput"
+            class="trans-textarea"
+            placeholder="Nhập từ vựng hoặc dán đoạn văn tiếng Anh / tiếng Việt chuyên ngành Điện tử - Viễn thông vào đây..."
+          ></textarea>
+
+          <div class="trans-toolbar">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn-primary" id="scanOfflineBtn">
+                ⚡ Dịch &amp; Quét thuật ngữ (0 Token)
+              </button>
+              <button type="button" class="btn-secondary" id="translateAiBtn">
+                ✨ Dịch nguyên câu bằng Gemini AI
+              </button>
+              <button type="button" class="btn-secondary" id="clearTransBtn">
+                🗑️ Xóa
+              </button>
+            </div>
+            <span id="scanSummaryBadge" style="font-size: 0.8rem; color: var(--accent-emerald); font-weight: 600;"></span>
+          </div>
+
+          <!-- Thẻ dịch trực tiếp từ đơn / cụm thuật ngữ (EN <-> VI) -->
+          <div class="inspector-vi-box direct-match-banner" id="directMatchBanner" hidden></div>
+
+          <!-- Kết quả dịch nguyên câu bằng AI (khi bấm nút AI) -->
+          <div class="ai-translation-box" id="aiPassageBox" hidden>
+            <div class="detail-label">
+              <span>✨ Bản dịch chuyên ngành (Gemini Flash)</span>
+              <span id="aiPassageTokenInfo"></span>
+            </div>
+            <div id="aiPassageText" style="font-size: 0.94rem; margin-top: 4px;"></div>
+          </div>
+
+          <!-- Kết quả văn bản đã đánh dấu thuật ngữ tương tác -->
+          <div id="annotatedWrap" hidden>
+            <div style="margin-top: 16px; font-size: 0.8rem; font-weight: 700; color: var(--text-secondary);">
+              🔍 ĐOẠN VĂN ĐÃ CHÚ GIẢI (CLICK VÀO TỪ TÔ SÁNG ĐỂ XEM MÔ TẢ HÌNH ẢNH &amp; NGHĨA):
+            </div>
+            <div class="annotated-output" id="annotatedOutput"></div>
+
+            <div style="margin-top: 16px; font-size: 0.8rem; font-weight: 700; color: var(--text-secondary);">
+              📋 DANH SÁCH THUẬT NGỮ PHÁT HIỆN TRONG CÂU:
+            </div>
+            <div class="term-grid" id="detectedTermsGrid" style="margin-top: 8px;"></div>
+          </div>
+        </div>
+
+        <!-- Khung xem chi tiết từ vừa click ở tab Dịch thuật -->
+        <aside class="inspector-panel" id="transInspector" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FLASHCARD & TRẮC NGHIỆM HÌNH ẢNH ==================== -->
+    <section class="view-section" id="view-study">
+      <div class="study-wrap">
+        <div class="control-panel" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <button type="button" class="mode-pill active" id="studyModeFlash">🃏 Flashcard Hình ảnh</button>
+            <button type="button" class="mode-pill" id="studyModeQuiz">🎯 Trắc nghiệm Nhìn hình đoán từ</button>
+            <select id="studyCatSelect" class="form-input" style="width: auto; padding: 6px 10px; font-size: 0.82rem;"></select>
+          </div>
+          <div style="font-size: 0.84rem; font-weight: 700; color: var(--accent-emerald);" id="studyScoreText">
+            Chuỗi đúng: 0 🔥
+          </div>
+        </div>
+
+        <!-- Khung Flashcard -->
+        <div class="flashcard-box" id="flashcardContainer"></div>
+
+        <!-- Khung Quiz -->
+        <div class="flashcard-box" id="quizContainer" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL CẤU HÌNH GEMINI API (BYOK - AN TOÀN GITHUB) -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h3 id="modalTitle" style="font-size: 1.1rem;">✨ Cấu hình Gemini AI (Siêu tiết kiệm Token)</h3>
+        <button type="button" class="icon-btn" id="closeModalBtn">✕</button>
+      </div>
+
+      <p style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 8px;">
+        <strong>525+ thuật ngữ cốt lõi</strong> trong ứng dụng hoạt động <strong>100% Offline (0 tốn token)</strong>. Bạn chỉ cần nhập khóa Gemini API miễn phí nếu muốn dịch đoạn văn tự do hoặc tra cứu từ hiếm nằm ngoài kho có sẵn.
+      </p>
+
+      <div class="form-group">
+        <label for="apiKeyInput">Gemini API Key (Chỉ lưu trên trình duyệt của bạn, không đẩy lên GitHub)</label>
+        <input type="password" id="apiKeyInput" class="form-input" placeholder="AIzaSy..." autocomplete="off" />
+      </div>
+
+      <div class="form-group">
+        <label for="modelSelect">Mô hình tối ưu chi phí &amp; tốc độ</label>
+        <select id="modelSelect" class="form-input">
+          <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (Khuyên dùng — Nhanh &amp; Ít token nhất)</option>
+          <option value="gemini-2.5-flash">Gemini 2.5 Flash (Cân bằng độ chính xác &amp; Tốc độ)</option>
+          <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+        </select>
+      </div>
+
+      <div class="detail-block" style="margin-top: 14px; font-size: 0.8rem;">
+        <div>📊 <strong>Thống kê tiết kiệm Token của bạn:</strong></div>
+        <div style="margin-top: 4px; color: var(--accent-emerald);">
+          • Token tiết kiệm nhờ Offline &amp; Cache: <strong id="modalSavedTokens">0</strong> token
+        </div>
+        <div style="color: var(--accent-cyan);">
+          • Token Gemini API thực dùng: <strong id="modalUsedTokens">0</strong> token (<span id="modalAiCalls">0</span> lần gọi)
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px;">
+        <button type="button" class="btn-secondary" id="clearKeyBtn">Xóa Key</button>
+        <button type="button" class="btn-primary" id="saveKeyBtn">Lưu cấu hình</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <!-- DỮ LIỆU 10 CHUYÊN NGÀNH & 525+ THUẬT NGỮ ĐTVT -->
+  <script src="js/data/categories.js"></script>
+  <script src="js/data/terms-part1.js"></script>
+  <script src="js/data/terms-part2.js"></script>
+  <script src="js/data/terms-part3.js"></script>
+  <script src="js/data/terms-part4.js"></script>
+  <script src="js/data/terms-part5.js"></script>
+  <script src="js/data/terms-part6.js"></script>
+  <script src="js/data/terms-part7.js"></script>
+  <script src="js/data/terms-part8.js"></script>
+  <script src="js/data/terms-part9.js"></script>
+  <script src="js/data/terms-part10.js"></script>
+  <script src="js/data/terms-part11.js"></script>
+  <script src="js/data/terms-part12.js"></script>
+  <script src="js/data/terms-part13.js"></script>
+
+  <!-- BỘ XỬ LÝ MINH HỌA SVG, DỊCH THUẬT & ĐIỀU KHIỂN CHÍNH -->
+  <script src="js/svg-visuals.js"></script>
+  <script src="js/translator.js"></script>
+  <script src="js/gemini-service.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

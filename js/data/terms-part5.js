@@ -1,0 +1,313 @@
+/**
+ * TeleLex - Kho từ vựng Phần 5:
+ * Mở rộng chuyên sâu nguyên tử (Atomic Terms) cho Nhóm 7–10 & Động từ kỹ thuật ĐTVT:
+ * RF/Anten, Cáp quang, Mạng Viễn thông/5G/IoT/Vệ tinh, Đo lường/PCB
+ */
+window.TELELEX_TERMS.push(
+  // --- Bổ sung Nhóm 7: Vô tuyến, Siêu cao tần & Anten ---
+  {
+    en: "Omnidirectional Antenna",
+    abbr: "Omni",
+    ipa: "/ˌɒmnidɪˈrɛkʃənl ænˈtɛnə/",
+    pos: "n",
+    cat: "rf_antenna",
+    vi: "Anten đẳng hướng (Phát tròn 360°)",
+    meaning: "Anten bức xạ năng lượng sóng đồng đều 360 độ theo mặt phẳng ngang xung quanh nó (như que anten bộ phát Wi-Fi gia đình hay bộ đàm cầm tay).",
+    visual: "Cần anten thẳng đứng ở tâm tỏa vòng sóng tròn đều khắp 360 độ xung quanh mặt sàn.",
+    visType: "antenna",
+    exEn: "Wi-Fi routers use omnidirectional whip antennas for 360-degree room coverage.",
+    exVi: "Bộ định tuyến Wi-Fi dùng anten cần đẳng hướng để phủ sóng đều 360 độ khắp phòng."
+  },
+  {
+    en: "Directional Antenna",
+    abbr: "",
+    ipa: "/dɪˈrɛkʃənl ænˈtɛnə/",
+    pos: "n",
+    cat: "rf_antenna",
+    vi: "Anten định hướng",
+    meaning: "Anten tập trung phần lớn công suất phát/thu vào một góc hướng cụ thể để vươn đi rất xa và giảm thu nhiễu từ các hướng không mong muốn.",
+    visual: "Anten panel hoặc chảo hướng búp sóng hẹp và dài vươn xa hàng km về một phía duy nhất.",
+    visType: "beamforming",
+    exEn: "Point a directional Yagi antenna toward the distant cell tower to boost 4G signal.",
+    exVi: "Hướng anten định hướng Yagi về phía trạm phát sóng ở xa để kích mạnh sóng 4G."
+  },
+  {
+    en: "Duplexer, Diplexer & Circulator",
+    abbr: "RF Front-End",
+    ipa: "/ˈdjuːplɛksər - ˈsɜːrkjʊleɪtər/",
+    pos: "n",
+    cat: "rf_antenna",
+    vi: "Bộ song công anten (Duplexer) & Bộ vòng xoay siêu cao tần (Circulator)",
+    meaning: "Linh kiện cao tần cho phép Máy phát công suất lớn và Máy thu siêu nhạy dùng chung một chiếc anten duy nhất mà sóng phát không tràn sang làm cháy máy thu.",
+    visual: "Khối vòng tròn 3 cổng có mũi tên xoay chiều kim đồng hồ: cổng 1 (Máy phát) chỉ đi ra cổng 2 (Anten), còn sóng thu từ cổng 2 chỉ đi sang cổng 3 (Máy thu).",
+    visType: "rf_line",
+    exEn: "An FDD duplexer isolates the high-power transmitter from the sensitive LNA receiver.",
+    exVi: "Bộ song công FDD cách ly máy phát công suất lớn khỏi bộ thu LNA nhạy cảm."
+  },
+  {
+    en: "Balun",
+    abbr: "Balanced-Unbalanced",
+    ipa: "/ˈbælʌn/",
+    pos: "n",
+    cat: "rf_antenna",
+    vi: "Bộ biến đổi cân bằng - không cân bằng (Balun)",
+    meaning: "Biến áp hoặc mạch cao tần chuyển đổi giữa đường truyền không cân bằng (như cáp đồng trục 1 lõi 1 vỏ mass) sang tải cân bằng đối xứng (như anten lưỡng cực Dipole 2 nhánh).",
+    visual: "Khối biến áp cao tần nối giữa đầu cáp đồng trục Coax (bất đối xứng) và hai nhánh chấn tử đối xứng của anten Dipole.",
+    visType: "antenna",
+    exEn: "Insert a 1:1 balun at the feedpoint when feeding a dipole antenna with coaxial cable.",
+    exVi: "Lắp một bộ balun 1:1 ngay điểm tiếp điện khi nối cáp đồng trục vào anten lưỡng cực."
+  },
+  {
+    en: "Microstrip Line",
+    abbr: "50Ω Trace",
+    ipa: "/ˈmaɪkroʊstrɪp/",
+    pos: "n",
+    cat: "rf_antenna",
+    vi: "Đường truyền vi dải trên mạch in",
+    meaning: "Đường dây đồng có bề rộng tính toán chính xác nằm trên mặt bo mạch PCB phía trên lớp mặt phẳng mass để dẫn sóng cao tần RF giữ đúng trở kháng 50 Ohm.",
+    visual: "Dải đồng vàng rộng W nằm trên lớp phíp cách điện dày H có tấm đồng mass phẳng lỳ bên dưới.",
+    visType: "pcb_layout",
+    exEn: "Calculate microstrip trace width carefully based on PCB dielectric thickness.",
+    exVi: "Tính toán kỹ bề rộng đường vi dải dựa trên độ dày lớp điện môi của bo mạch PCB."
+  },
+  {
+    en: "Skin Effect",
+    abbr: "",
+    ipa: "/skɪn ɪˈfɛkt/",
+    pos: "n",
+    cat: "rf_antenna",
+    vi: "Hiệu ứng bề mặt (Hiệu ứng mặt ngoài cao tần)",
+    meaning: "Ở tần số càng cao, dòng điện xoay chiều không còn chạy đều trong ruột dây đồng nữa mà dồn ép sát ra lớp vỏ mỏng ngoài cùng làm tăng điện trở tổn hao.",
+    visual: "Mặt cắt ngang sợi dây đồng tròn: phần lõi giữa trống trơn tối màu, dòng điện chỉ sáng rực ở vành vỏ mỏng sát mép ngoài.",
+    visType: "rf_line",
+    exEn: "Silver-plating RF conductors reduces high-frequency resistance caused by the skin effect.",
+    exVi: "Mạ bạc các thanh dẫn RF giúp giảm điện trở cao tần do hiệu ứng bề mặt gây ra."
+  },
+  {
+    en: "Doppler Shift",
+    abbr: "Δf",
+    ipa: "/ˈdɒplər ʃɪft/",
+    pos: "n",
+    cat: "rf_antenna",
+    vi: "Độ dịch tần số Doppler",
+    meaning: "Sự tăng tần số sóng thu được khi nguồn phát và máy thu lao lại gần nhau và giảm tần số khi rời xa nhau (xảy ra mạnh với vệ tinh LEO, tàu cao tốc, radar bắn tốc độ).",
+    visual: "Chiếc xe phát sóng đang chạy tới trước làm các gợn sóng phía mũi xe bị nén mau sát lại (tần số tăng) còn phía đuôi xe giãn thưa ra.",
+    visType: "rf_prop",
+    exEn: "LEO satellite modems must track large Doppler frequency shifts up to tens of kHz.",
+    exVi: "Modem vệ tinh quỹ đạo thấp LEO phải bám theo độ dịch tần số Doppler lớn tới hàng chục kHz."
+  },
+  {
+    en: "Noise Figure",
+    abbr: "NF (dB)",
+    ipa: "/nɔɪz ˈfɪɡjər/",
+    pos: "n",
+    cat: "rf_antenna",
+    vi: "Hệ số tạp âm của mạch thu",
+    meaning: "Thông số đo bằng dB cho biết một tầng khuếch đại hay máy thu làm xấu đi tỷ số SNR bao nhiêu lần do chính bản thân linh kiện phát sinh thêm nhiễu (NF càng gần 0 dB càng quý).",
+    visual: "Tín hiệu đi vào có SNR = 20 dB nhưng qua bộ khuếch đại chỉ còn SNR = 18 dB → Hệ số tạp âm NF = 2 dB.",
+    visType: "fft_spectrum",
+    exEn: "According to Friis' formula, the first-stage LNA dominates overall receiver noise figure.",
+    exVi: "Theo công thức Friis, tầng LNA đầu tiên quyết định phần lớn hệ số tạp âm tổng của toàn máy thu."
+  },
+
+  // --- Bổ sung Nhóm 8: Thông tin Quang & Cáp quang ---
+  {
+    en: "Numerical Aperture",
+    abbr: "NA",
+    ipa: "/njuːˈmɛrɪkəl ˈæpərtʃər/",
+    pos: "n",
+    cat: "optical",
+    vi: "Khẩu độ số sợi quang",
+    meaning: "Thông số không thứ nguyên xác định độ mở rộng của hình nón nhận sáng ở đầu sợi quang: chỉ những tia sáng đi vào nằm trong góc nón này mới phản xạ toàn phần truyền đi được.",
+    visual: "Đầu cắt sợi quang có một phễu hình nón ánh sáng góc θmax chiếu vào tâm lõi.",
+    visType: "fiber_optic",
+    exEn: "Multimode fibers have a larger numerical aperture for easier LED light coupling.",
+    exVi: "Sợi quang đa mốt có khẩu độ số lớn hơn giúp ghép ánh sáng từ đèn LED vào dễ dàng hơn."
+  },
+  {
+    en: "Optical Splitter",
+    abbr: "PLC Splitter (1:8, 1:32)",
+    ipa: "/ˈɒptɪkəl ˈsplɪtər/",
+    pos: "n",
+    cat: "optical",
+    vi: "Bộ chia quang thụ động",
+    meaning: "Linh kiện thủy tinh quang học không cần cấp điện chia 1 luồng ánh sáng từ sợi cáp trục chính ra 8, 16, 32 hoặc 64 nhánh sợi quang về các hộ gia đình trong mạng GPON.",
+    visual: "Hộp thép nhỏ gọn có 1 sợi quang đầu vào bên trái tỏa nhánh đều thành chùm 16 hoặc 32 đầu dây nhảy quang bên phải.",
+    visType: "wdm_optical",
+    exEn: "A 1:32 passive optical splitter introduces roughly 16–17 dB of insertion loss.",
+    exVi: "Một bộ chia quang thụ động 1:32 gây suy hao xen vào khoảng 16–17 dB."
+  },
+  {
+    en: "Optical Patch Cord & Connector",
+    abbr: "SC / LC / FC, UPC / APC",
+    ipa: "/ˈɒptɪkəl pætʃ kɔːrd/",
+    pos: "n",
+    cat: "optical",
+    vi: "Dây nhảy quang & Đầu nối quang (SC, LC / UPC xanh dương, APC xanh lá)",
+    meaning: "Đoạn cáp quang ngắn bấm sẵn đầu sứ chính xác để đấu nối thiết bị: đầu UPC mài phẳng (vỏ xanh dương), đầu APC mài vát nghiêng 8 độ (vỏ xanh lá cây) chống phản xạ ngược cực tốt.",
+    visual: "Sợi dây nhảy vàng tươi hai đầu gắn giắc cắm sứ màu xanh dương (SC/UPC) hoặc xanh lá cây (SC/APC).",
+    visType: "fiber_optic",
+    exEn: "Never mate an angled green APC connector directly with a flat blue UPC connector.",
+    exVi: "Tuyệt đối không cắm trực tiếp đầu quang vát xanh lá APC vào đầu phẳng xanh dương UPC."
+  },
+  {
+    en: "Optical Power Meter",
+    abbr: "OPM",
+    ipa: "/ˈɒptɪkəl ˈpaʊər ˈmiːtər/",
+    pos: "n",
+    cat: "optical",
+    vi: "Máy đo công suất thu quang",
+    meaning: "Thiết bị cầm tay của kỹ thuật viên viễn thông dùng đo cường độ ánh sáng thực tế tại đầu dây cáp quang (tính bằng dBm) ở các bước sóng 1310 nm, 1490 nm, 1550 nm.",
+    visual: "Máy đo nhỏ gọn hiện số `-19.5 dBm @ 1490nm (TỐT)` khi cắm sợi cáp quang thuê bao vào đầu cảm biến trên đỉnh máy.",
+    visType: "oscilloscope",
+    exEn: "Verify that FTTH optical power at the subscriber ONT stays between -8 dBm and -25 dBm.",
+    exVi: "Kiểm tra đảm bảo công suất quang FTTH tại modem nhà thuê bao nằm trong khoảng -8 dBm đến -25 dBm."
+  },
+
+  // --- Bổ sung Nhóm 9: Mạng Viễn thông, 5G, IoT & Vệ tinh ---
+  {
+    en: "Subscriber & SIM / eSIM",
+    abbr: "IMSI / USIM",
+    ipa: "/səbˈskraɪbər/",
+    pos: "n",
+    cat: "telecom_networks",
+    vi: "Thuê bao viễn thông & Thẻ định danh SIM / SIM điện tử (eSIM)",
+    meaning: "Subscriber là người dùng dịch vụ mạng; thẻ SIM hoặc chip eSIM hàn sẵn trên máy lưu mã định danh thuê bao quốc tế (IMSI) và khóa bảo mật để xác thực với nhà mạng.",
+    visual: "Mảnh chip đồng 6 ô quen thuộc trên thẻ SIM vật lý đặt cạnh con chip eSIM siêu nhỏ hàn cố định trên bo mạch điện thoại.",
+    visType: "mcu_board",
+    exEn: "eSIM profiles can be downloaded over the air without swapping physical SIM cards.",
+    exVi: "Hồ sơ thuê bao eSIM có thể tải về từ xa qua mạng mà không cần tháo lắp thẻ SIM vật lý."
+  },
+  {
+    en: "Small Cell & Femtocell",
+    abbr: "",
+    ipa: "/smɔːl sɛl/",
+    pos: "n",
+    cat: "telecom_networks",
+    vi: "Trạm phát sóng di động cỡ nhỏ (Small Cell)",
+    meaning: "Trạm thu phát 4G/5G công suất thấp kích thước chỉ bằng chiếc hộp Wi-Fi gắn trên cột đèn đường, trung tâm thương mại hoặc hầm ngầm để xóa vùng lõm sóng và giảm tải cho trạm lớn.",
+    visual: "Hộp phát sóng 5G nhỏ gọn gắn trên cột đèn phố đông người phủ sóng bán kính 50–200 mét tốc độ cực cao.",
+    visType: "cell_tower",
+    exEn: "Dense urban 5G deployments rely on street-level small cells to boost capacity.",
+    exVi: "Mạng 5G tại đô thị đông đúc dựa vào các trạm small cell tầm thấp trên phố để tăng dung lượng."
+  },
+  {
+    en: "VLAN, VPN & NAT",
+    abbr: "Network Security",
+    ipa: "/ˈviːlæn - ˌviːpiːˈɛn - næt/",
+    pos: "n",
+    cat: "telecom_networks",
+    vi: "Mạng LAN ảo (VLAN), Mạng riêng ảo (VPN) & Biên dịch địa chỉ mạng (NAT)",
+    meaning: "VLAN chia một Switch vật lý thành nhiều mạng nội bộ cách ly; VPN tạo đường hầm mã hóa an toàn qua Internet; NAT cho phép cả trăm thiết bị nội bộ dùng chung 1 địa chỉ IP công cộng ra Internet.",
+    visual: "Đường hầm ống bảo mật khóa mã hóa nối xuyên qua đám mây Internet công cộng về mạng nội bộ công ty.",
+    visType: "network_osi",
+    exEn: "Separate guest Wi-Fi traffic onto an isolated VLAN for enterprise security.",
+    exVi: "Tách riêng lưu lượng Wi-Fi khách sang một mạng VLAN cách ly để bảo mật doanh nghiệp."
+  },
+  {
+    en: "DNS & DHCP",
+    abbr: "Core IP Services",
+    ipa: "/ˌdiːɛnˈɛs - ˌdiːeɪtʃsiːˈpiː/",
+    pos: "n",
+    cat: "telecom_networks",
+    vi: "Hệ thống phân giải tên miền (DNS) & Cấp phát IP động tự động (DHCP)",
+    meaning: "DHCP tự động cấp địa chỉ IP cho điện thoại/máy tính vừa kết nối mạng; DNS hoạt động như 'danh bạ điện thoại' dịch tên miền dễ nhớ (google.com) sang địa chỉ số IP của máy chủ.",
+    visual: "Cuốn danh bạ máy chủ DNS tra tên miền `ptit.edu.vn` trả về địa chỉ IP số, bên cạnh Router tự động phát thẻ IP cho thiết bị mới.",
+    visType: "network_osi",
+    exEn: "When DHCP fails, client devices cannot obtain an IP address automatically.",
+    exVi: "Khi dịch vụ DHCP gặp lỗi, các thiết bị khách không thể tự động nhận địa chỉ IP."
+  },
+  {
+    en: "GNSS / GPS Positioning",
+    abbr: "GPS / Galileo / BeiDou",
+    ipa: "/ˌdʒiːɛnɛsˈɛs/",
+    pos: "n",
+    cat: "telecom_networks",
+    vi: "Hệ thống vệ tinh định vị toàn cầu (GNSS / GPS)",
+    meaning: "Hệ thống đo khoảng cách đồng thời từ ít nhất 4 vệ tinh bay quanh Trái Đất bằng đồng hồ nguyên tử siêu chính xác để giải tọa độ kinh độ, vĩ độ, độ cao và đồng bộ thời gian trạm gốc viễn thông.",
+    visual: "Bốn vệ tinh trên bầu trời phát các mặt cầu sóng giao nhau định vị chính xác chấm tọa độ của máy thu dưới mặt đất.",
+    visType: "sat_radar",
+    exEn: "5G TDD base stations use GNSS receivers for microsecond phase synchronization.",
+    exVi: "Các trạm gốc 5G TDD dùng máy thu vệ tinh GNSS để đồng bộ pha chính xác tới từng micro-giây."
+  },
+  {
+    en: "Telemetry",
+    abbr: "TT&C",
+    ipa: "/təˈlɛmətri/",
+    pos: "n",
+    cat: "telecom_networks",
+    vi: "Kỹ thuật đo lường và thu thập dữ liệu từ xa (Viễn trắc)",
+    meaning: "Quá trình tự động đo các thông số trạng thái (nhiệt độ, điện áp pin, tọa độ, cảnh báo lỗi) tại các điểm ở xa như vệ tinh, tên lửa, trạm khí tượng và truyền không dây về trung tâm giám sát.",
+    visual: "Bảng điều khiển trung tâm hiển thị trực tiếp đồ thị pin, nhiệt độ và quỹ đạo gửi liên tục từ vệ tinh hoặc thiết bị bay.",
+    visType: "sat_radar",
+    exEn: "Ground control monitors spacecraft battery health via real-time S-band telemetry.",
+    exVi: "Trung tâm mặt đất giám sát sức khỏe pin tàu vũ trụ qua luồng dữ liệu viễn trắc băng tần S."
+  },
+
+  // --- Bổ sung Nhóm 10: Đo lường, Thiết kế PCB & Động từ kỹ thuật ---
+  {
+    en: "LCR Meter",
+    abbr: "L / C / R / ESR",
+    ipa: "/ˌɛlsiːˈɑːr ˈmiːtər/",
+    pos: "n",
+    cat: "measurement_pcb",
+    vi: "Máy đo chuyên dụng Điện cảm (L) - Điện dung (C) - Điện trở (R)",
+    meaning: "Thiết bị đo chính xác bằng dòng xoay chiều nhiều tần số để xác định trị số cuộn cảm L, tụ điện C, hệ số Q và nội trở tương đương nối tiếp (ESR) của tụ lọc nguồn.",
+    visual: "Máy đo có kẹp nhíp SMD chuyên dụng kẹp vào viên tụ dán li ti hiện rõ điện dung `10.02 µF` và nội trở `ESR = 0.04 Ω`.",
+    visType: "oscilloscope",
+    exEn: "Measure capacitor ESR with an LCR meter at 100 kHz to spot aging power-supply caps.",
+    exVi: "Đo nội trở ESR bằng máy LCR ở 100 kHz để phát hiện sớm các tụ nguồn bị khô lão hóa."
+  },
+  {
+    en: "Reflow Soldering & Solder Paste",
+    abbr: "PCBA Assembly",
+    ipa: "/ˈriːfloʊ ˈsɒldərɪŋ/",
+    pos: "n",
+    cat: "measurement_pcb",
+    vi: "Hàn đối lưu nhiệt (Hàn lò Reflow) & Kem thiếc hàn",
+    meaning: "Quy trình sản xuất mạch dán SMT công nghiệp: quét kem thiếc (Solder Paste) qua khuôn thép mỏng (Stencil) lên điểm hàn, đặt linh kiện lên rồi đưa qua lò nung theo biểu đồ nhiệt để thiếc chảy bám đều.",
+    visual: "Đường biểu đồ nhiệt độ lò hàn tăng dần qua 4 vùng (Làm ấm → Ngâm nhiệt → Chảy thiếc đỉnh 245°C → Làm nguội).",
+    visType: "pcb_layout",
+    exEn: "Follow the solder paste thermal profile strictly during reflow soldering.",
+    exVi: "Tuân thủ nghiêm ngặt biểu đồ nhiệt của kem thiếc trong quá trình hàn đối lưu."
+  },
+  {
+    en: "Design Rule Check",
+    abbr: "DRC / ERC",
+    ipa: "/dɪˈzaɪn ruːl tʃɛk/",
+    pos: "n",
+    cat: "measurement_pcb",
+    vi: "Kiểm tra quy tắc thiết kế mạch tự động (DRC & ERC)",
+    meaning: "Công cụ tự động trên phần mềm Altium, KiCad, Eagle quét toàn bộ bản vẽ để báo lỗi chạm chập, dây đồng quá mảnh, khoảng cách an toàn điện quá hẹp hoặc chân quên chưa nối trước khi đặt in mạch.",
+    visual: "Màn hình thiết kế mạch khoanh vòng tròn sáng cảnh báo ngay vị trí hai đường đồng đi sát nhau vi phạm khoảng cách tối thiểu 0.15mm.",
+    visType: "pcb_layout",
+    exEn: "Zero DRC errors must remain before exporting manufacturing Gerber files.",
+    exVi: "Phải đảm bảo không còn bất kỳ lỗi DRC nào trước khi xuất tệp Gerber đi gia công."
+  },
+  {
+    en: "Calibration",
+    abbr: "CAL",
+    ipa: "/ˌkælɪˈbreɪʃən/",
+    pos: "n",
+    cat: "measurement_pcb",
+    vi: "Hiệu chuẩn thiết bị đo",
+    meaning: "Quy trình đối chiếu và tinh chỉnh lại máy đo, cảm biến so với nguồn chuẩn quốc gia/phòng thí nghiệm để triệt tiêu sai số lệch trôi theo thời gian.",
+    visual: "Tem chứng nhận hiệu chuẩn dán trên máy hiện sóng sau khi đối chiếu khớp hoàn toàn với máy phát chuẩn tham chiếu.",
+    visType: "oscilloscope",
+    exEn: "Annual instrument calibration guarantees traceable RF power measurements.",
+    exVi: "Hiệu chuẩn thiết bị định kỳ hằng năm đảm bảo phép đo công suất RF chính xác và truy xuất được."
+  },
+  {
+    en: "Configure, Deploy & Maintain",
+    abbr: "O&M",
+    ipa: "/kənˈfɪɡjər - dɪˈplɔɪ/",
+    pos: "v",
+    cat: "telecom_networks",
+    vi: "Cấu hình (Configure), Triển khai lắp đặt (Deploy) & Vận hành bảo trì (Maintain)",
+    meaning: "Bộ ba động từ kỹ thuật phổ biến nhất trong tài liệu viễn thông: Configure là thiết lập tham số phần mềm/thiết bị; Deploy là lắp đặt đưa hệ thống vào chạy thực tế; Maintain là kiểm tra bảo dưỡng định kỳ.",
+    visual: "Kỹ sư viễn thông cắm laptop cấu hình Router tại tủ rack trung tâm dữ liệu trước khi đưa trạm phát sóng vào vận hành.",
+    visType: "network_osi",
+    exEn: "Engineers configure VLANs remotely before deploying new access switches.",
+    exVi: "Kỹ sư cấu hình VLAN từ xa trước khi triển khai lắp đặt các bộ chuyển mạch truy nhập mới."
+  }
+);
