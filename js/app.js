@@ -242,8 +242,19 @@
 
       '<div class="inspector-vi-box">🇻🇳 ' + esc(term.vi) + '</div>' +
 
-      '<div class="svg-stage">' +
-        window.renderTermSVG(term, cat.color) +
+      '<div class="visual-showcase" id="showcase_' + targetId + '">' +
+        '<div class="svg-stage">' +
+          window.renderTermSVG(term, cat.color, false) +
+        '</div>' +
+        '<div class="wiki-photo-pane" id="wikipane_' + targetId + '" hidden>' +
+          '<div class="wiki-img-frame" data-zoom-src="" data-zoom-title="' + esc(term.en) + '">' +
+            '<img id="wikiimg_' + targetId + '" src="" alt="Ảnh thực tế ' + esc(term.en) + '" loading="lazy" />' +
+          '</div>' +
+          '<div class="wiki-caption">' +
+            '<span>📷 Ảnh thực tế / Chuẩn</span>' +
+            '<span style="color:var(--accent-cyan);cursor:pointer;" class="zoom-hint">🔍 Phóng to</span>' +
+          '</div>' +
+        '</div>' +
       '</div>' +
 
       '<div class="detail-block visual-desc">' +
@@ -287,6 +298,28 @@
           }).join("") +
         '</div>' +
       '</div>';
+
+    container.setAttribute("data-current-en", term.en);
+    if (window.TeleLexWikiImages) {
+      window.TeleLexWikiImages.fetchTermRealImage(term).then(function (info) {
+        if (!info || container.getAttribute("data-current-en") !== term.en) return;
+        var showcase = document.getElementById("showcase_" + targetId);
+        var pane = document.getElementById("wikipane_" + targetId);
+        var img = document.getElementById("wikiimg_" + targetId);
+        if (!showcase || !pane || !img) return;
+        img.onload = function () {
+          pane.hidden = false;
+          showcase.classList.add("has-photo");
+        };
+        img.onerror = function () {
+          pane.hidden = true;
+          showcase.classList.remove("has-photo");
+        };
+        img.src = info.imgUrl;
+        pane.querySelector(".wiki-img-frame").setAttribute("data-zoom-src", info.fullUrl || info.imgUrl);
+        pane.querySelector(".wiki-img-frame").setAttribute("data-zoom-title", term.en + " — " + term.vi);
+      });
+    }
   }
 
   function renderTermGrid() {
@@ -605,7 +638,7 @@
     box.innerHTML =
       '<div style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:10px;">🎯 Quan sát <strong>hình ảnh mô tả &amp; giải thích ngắn gọn</strong> dưới đây và chọn đúng thuật ngữ tiếng Anh:</div>' +
       '<div style="max-width:420px;margin:0 auto 12px;" class="svg-stage">' +
-        window.renderTermSVG({ en: "???", abbr: "Đoán thuật ngữ", visType: q.correct.visType }, cat.color) +
+        window.renderTermSVG(q.correct, cat.color, true) +
       '</div>' +
       '<div class="detail-block visual-desc" style="text-align:left;max-width:650px;margin:0 auto 10px;">' +
         '<div class="detail-label"><span style="color:var(--accent-amber);">🖼️ Mô tả hình ảnh</span></div>' +
@@ -1009,6 +1042,27 @@
     document.getElementById("closeModalBtn").addEventListener("click", closeSettingsModal);
     document.getElementById("settingsModal").addEventListener("click", function (e) {
       if (e.target.id === "settingsModal") closeSettingsModal();
+    });
+
+    // Zoom Lightbox cho ảnh chụp thực tế
+    var zoomModal = document.getElementById("imgZoomModal");
+    document.getElementById("closeZoomBtn").addEventListener("click", function () {
+      zoomModal.classList.remove("open");
+    });
+    zoomModal.addEventListener("click", function (e) {
+      if (e.target.id === "imgZoomModal") zoomModal.classList.remove("open");
+    });
+    document.body.addEventListener("click", function (e) {
+      var pane = e.target.closest(".wiki-photo-pane");
+      if (pane && !pane.hidden) {
+        var frame = pane.querySelector(".wiki-img-frame");
+        var src = frame && frame.getAttribute("data-zoom-src");
+        if (src) {
+          document.getElementById("zoomImgEl").src = src;
+          document.getElementById("zoomImgTitle").textContent = frame.getAttribute("data-zoom-title") || "Hình ảnh thực tế";
+          zoomModal.classList.add("open");
+        }
+      }
     });
 
     document.getElementById("saveKeyBtn").addEventListener("click", function () {

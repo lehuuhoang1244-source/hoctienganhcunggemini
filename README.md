@@ -3,7 +3,9 @@
 Ứng dụng web tra cứu, học tập và dịch thuật chuyên sâu toàn bộ hệ thống thuật ngữ Tiếng Anh chuyên ngành **Điện tử - Viễn thông (Electronics & Telecommunications Engineering)**.
 
 Khi người học chọn **bất kỳ một thuật ngữ nào**, ứng dụng lập tức hiển thị:
-1. 🖼️ **Sơ đồ minh họa kỹ thuật SVG trực quan** + **Mô tả hình ảnh thực tế / ký hiệu mạch** giúp hình dung ngay lập tức.
+1. 🖼️ **Hệ thống Minh họa Kép (Dual Visual Stage)**:
+   - **Sơ đồ kỹ thuật SVG chuyên biệt theo đúng từng thuật ngữ** (hơn **115+ bản vẽ kỹ thuật riêng biệt**: biến trở, nhiệt trở, đi-ốt Zener/Schottky/LED/Photodiode/SCR/Triac/Opto, BJT/MOSFET/IGBT/CMOS, lọc LPF/HPF/BPF/Notch/Bode, từng cổng logic/MUX/ALU/LUT/FSM/FIFO, từng chuẩn UART/SPI/I2C/CAN/USB-C, AM/FM/QPSK/QAM/Eye Diagram, từng loại Anten/Cáp quang SMF-MMF/GPON/SFP/OTDR, Đồng hồ vạn năng/Nguồn lab/Radar/Tủ Rack 42U/BGA/Lò hàn Reflow...).
+   - **📷 Ảnh chụp linh kiện / thiết bị thực tế từ Wikipedia Commons** (tự động tải song song và lọc kiểm duyệt đúng chuyên ngành kỹ thuật, có chế độ click phóng to Lightbox, không tốn 1 token AI nào).
 2. 💡 **Giải thích ý nghĩa ngắn gọn, dễ hiểu** (cô đọng ~18–35 từ, không dài dòng học thuật, tối ưu khả năng ghi nhớ & tiết kiệm tối đa token AI).
 3. 🔊 **Phiên âm quốc tế IPA & Phát âm chuẩn Anh - Mỹ** (nghe tốc độ thường & chậm `0.72x`) kèm ví dụ câu kỹ thuật song ngữ.
 
@@ -53,10 +55,16 @@ hoctienganhcunggemini/
 │   ├── data/
 │   │   ├── categories.js       # Metadata 10 chuyên ngành Điện tử - Viễn thông
 │   │   └── terms-part1..13.js  # Kho 525+ thẻ thuật ngữ chuẩn hóa (IPA, nghĩa gọn, mô tả hình ảnh, ví dụ)
-│   ├── svg-visuals.js          # Bộ dựng 36 sơ đồ kỹ thuật SVG động (linh kiện, sóng, chòm sao, mạng, quang...)
+│   ├── visuals/
+│   │   ├── svg-hardware.js     # Bản vẽ chuyên biệt Linh kiện, Bán dẫn, Mạch, Nguồn & Bộ lọc
+│   │   ├── svg-digital-dsp.js  # Bản vẽ chuyên biệt Cổng logic, FPGA, MCU, Bus nối tiếp, DSP & Điều chế
+│   │   ├── svg-telecom-pcb.js  # Bản vẽ chuyên biệt Anten, RF, Quang, 5G/OSI, Máy đo & PCB
+│   │   └── svg-extra.js        # Bản vẽ đặc thù (Động cơ, SIM/eSIM, Rack 42U, LCR/OPM, Slicing 5G, EMC...)
+│   ├── svg-visuals.js          # Bộ điều phối định tuyến đúng từng thuật ngữ sang sơ đồ tương ứng
+│   ├── wiki-images.js          # Tích hợp ảnh chụp thực tế Wikipedia có kiểm duyệt chuyên ngành + Cache
 │   ├── translator.js           # Bộ chỉ mục không dấu & quét dịch thuật ngữ song ngữ EN ↔ VI
 │   ├── gemini-service.js       # Kết nối Gemini Flash-Lite tiết kiệm token + LocalStorage Cache
-│   └── app.js                  # Điều phối trạng thái giao diện, phát âm TTS, Flashcard & Quiz
+│   └── app.js                  # Điều phối trạng thái giao diện, Zoom ảnh, TTS, Flashcard & Quiz
 ├── .gitignore
 ├── LICENSE
 └── README.md

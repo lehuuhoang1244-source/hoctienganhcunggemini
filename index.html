@@ -239,6 +239,19 @@
     </div>
   </div>
 
+  <!-- MODAL PHÓNG TO ẢNH THỰC TẾ -->
+  <div class="modal-backdrop" id="imgZoomModal" role="dialog" aria-modal="true" aria-label="Phóng to hình ảnh thực tế">
+    <div class="modal-card" style="max-width: 680px; text-align: center;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <strong id="zoomImgTitle" style="font-size: 1rem;">Hình ảnh thực tế</strong>
+        <button type="button" class="icon-btn" id="closeZoomBtn">✕ Đóng</button>
+      </div>
+      <div style="background: #f8fafc; border-radius: 12px; padding: 12px;">
+        <img id="zoomImgEl" src="" alt="" style="max-width: 100%; max-height: 70vh; object-fit: contain;" />
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
 
   <!-- DỮ LIỆU 10 CHUYÊN NGÀNH & 525+ THUẬT NGỮ ĐTVT -->
@@ -257,8 +270,13 @@
   <script src="js/data/terms-part12.js"></script>
   <script src="js/data/terms-part13.js"></script>
 
-  <!-- BỘ XỬ LÝ MINH HỌA SVG, DỊCH THUẬT & ĐIỀU KHIỂN CHÍNH -->
+  <!-- BỘ XỬ LÝ MINH HỌA CHUYÊN BIỆT SVG + ẢNH THỰC TẾ WIKIPEDIA, DỊCH THUẬT & ĐIỀU KHIỂN -->
+  <script src="js/visuals/svg-hardware.js"></script>
+  <script src="js/visuals/svg-digital-dsp.js"></script>
+  <script src="js/visuals/svg-telecom-pcb.js"></script>
+  <script src="js/visuals/svg-extra.js"></script>
   <script src="js/svg-visuals.js"></script>
+  <script src="js/wiki-images.js"></script>
   <script src="js/translator.js"></script>
   <script src="js/gemini-service.js"></script>
   <script src="js/app.js"></script>
